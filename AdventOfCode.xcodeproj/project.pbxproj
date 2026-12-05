@@ -33,6 +33,11 @@
 			path = 2025;
 			sourceTree = "<group>";
 		};
+		B1F1D3D330C3E84A009CC529 /* 2026 */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = 2026;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -66,6 +71,7 @@
 			isa = PBXGroup;
 			children = (
 				B1C09EAF2EE36556001E84A6 /* main.swift */,
+				B1F1D3D330C3E84A009CC529 /* 2026 */,
 				B1C09EB62EE36628001E84A6 /* 2025 */,
 			);
 			path = AdventOfCode;
@@ -88,6 +94,7 @@
 			);
 			fileSystemSynchronizedGroups = (
 				B1C09EB62EE36628001E84A6 /* 2025 */,
+				B1F1D3D330C3E84A009CC529 /* 2026 */,
 			);
 			name = AdventOfCode;
 			packageProductDependencies = (
