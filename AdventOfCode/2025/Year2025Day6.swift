@@ -32,7 +32,7 @@ extension Year2025 {
         let problems = convertPart2()
 
         for problem in problems {
-            var problemAnswer = problem.answer()
+            let problemAnswer = problem.answer()
             answer += problemAnswer
             print("problem answer = \(problemAnswer)")
         }
