@@ -1,47 +1,51 @@
 //
-//  Day1.swift
-//  AdventOfCode2025
+//  Year2025Day1.swift
+//  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-02.
 //
 
 import Foundation
 
-func day1() -> Int {
-    var answer = 0
-    var pointingAt = 50
-    let instructions = day1Input.components(separatedBy: "\n")
+enum Year2025 {}
 
-    for instruction in instructions {
-        var direction = 0
-        if instruction.first! == "R" {
-            direction = 1
-        } else if instruction.first! == "L" {
-            direction = -1
-        } else {
-            fatalError("Invalid instruction direction")
-        }
+extension Year2025 {
+    static func day1() -> Int {
+        var answer = 0
+        var pointingAt = 50
+        let instructions = day1Input.components(separatedBy: "\n")
 
-        guard let turns = Int(instruction.dropFirst()) else {
-            fatalError("Invalid number of turns")
-        }
-        let newPointingAt = direction * turns + pointingAt
+        for instruction in instructions {
+            var direction = 0
+            if instruction.first! == "R" {
+                direction = 1
+            } else if instruction.first! == "L" {
+                direction = -1
+            } else {
+                fatalError("Invalid instruction direction")
+            }
 
-        if newPointingAt < 0 {
-            if pointingAt != 0 {
+            guard let turns = Int(instruction.dropFirst()) else {
+                fatalError("Invalid number of turns")
+            }
+            let newPointingAt = direction * turns + pointingAt
+
+            if newPointingAt < 0 {
+                if pointingAt != 0 {
+                    answer += 1
+                }
+                answer += abs(newPointingAt) / 100
+            } else if newPointingAt > 100 {
+                answer += abs(newPointingAt) / 100
+            } else if newPointingAt == 0 || newPointingAt == 100 {
                 answer += 1
             }
-            answer += abs(newPointingAt) / 100
-        } else if newPointingAt > 100 {
-            answer += abs(newPointingAt) / 100
-        } else if newPointingAt == 0 || newPointingAt == 100 {
-            answer += 1
+
+            pointingAt = (newPointingAt % 100 + 100) % 100
         }
 
-        pointingAt = (newPointingAt % 100 + 100) % 100
+        return answer
     }
-
-    return answer
 }
 
 let day1Sample = """

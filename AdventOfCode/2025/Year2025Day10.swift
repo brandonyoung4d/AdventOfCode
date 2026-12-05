@@ -1,5 +1,5 @@
 //
-//  Day10.swift
+//  Year2025Day10.swift
 //  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-10.
@@ -7,33 +7,37 @@
 
 import Foundation
 
-func year2026Day10Part1() {
-    let machines = convertInput()
-    var buttonPresses = Array<Int>()
+extension Year2025 {
+    static func year2026Day10Part1() {
+        let machines = convertInput()
+        var buttonPresses = Array<Int>()
 
-    for machine in machines {
-        var foundCombo = false
-        for buttonPressCount in 1..<machine.buttons.count where foundCombo == false {
-            let combos = ComboGenerator(comboSize: buttonPressCount, elementCount: machine.buttons.count).result
-            for combo in combos where foundCombo == false{
-                if machine.check(buttonPresses: combo) {
-                    buttonPresses.append(combo.count)
-                    foundCombo = true
+        for machine in machines {
+            var foundCombo = false
+            for buttonPressCount in 1..<machine.buttons.count where foundCombo == false {
+                let combos = ComboGenerator(comboSize: buttonPressCount, elementCount: machine.buttons.count).result
+                for combo in combos where foundCombo == false{
+                    if machine.check(buttonPresses: combo) {
+                        buttonPresses.append(combo.count)
+                        foundCombo = true
+                    }
                 }
             }
         }
-    }
 
-    print("button presses = \(buttonPresses)")
-    var answer = 0
-    for i in buttonPresses {
-        answer += i
+        print("button presses = \(buttonPresses)")
+        var answer = 0
+        for i in buttonPresses {
+            answer += i
+        }
+        print("Y26 D10 P1: \(answer)")
     }
-    print("Y26 D10 P1: \(answer)")
 }
 
-func year2026Day10Part2() {
+extension Year2025 {
+    static func year2026Day10Part2() {
 
+    }
 }
 
 fileprivate class ComboGenerator {
@@ -83,42 +87,44 @@ fileprivate struct Machine {
     }
 }
 
-fileprivate func convertInput() -> Array<Machine> {
-    var machines = Array<Machine>()
-    let lines = puzzleInput.split(separator: "\n")
-//    print("lines = \(lines)")
+extension Year2025 {
+    fileprivate static func convertInput() -> Array<Machine> {
+        var machines = Array<Machine>()
+        let lines = puzzleInput.split(separator: "\n")
+    //    print("lines = \(lines)")
 
-    for line in lines {
-        let segments = line.split(separator: " ")
-//        print("segments = \(segments)")
+        for line in lines {
+            let segments = line.split(separator: " ")
+    //        print("segments = \(segments)")
 
-        var lightDiagram = Array<Bool>()
-        for light in segments.first!.dropFirst().dropLast() {
-//            print("light = \(light)")
-            lightDiagram.append(light == "#")
-        }
-
-        var buttons = Array<Set<Int>>()
-        for wires in segments.dropFirst().dropLast() {
-//            print("wires = \(wires)")
-            var lights = Set<Int>()
-            for lightIndex in wires.dropFirst().dropLast().split(separator: ",") {
-//                print("lightIndex = \(lightIndex)")
-                lights.insert(Int(lightIndex)!)
+            var lightDiagram = Array<Bool>()
+            for light in segments.first!.dropFirst().dropLast() {
+    //            print("light = \(light)")
+                lightDiagram.append(light == "#")
             }
-            buttons.append(lights)
+
+            var buttons = Array<Set<Int>>()
+            for wires in segments.dropFirst().dropLast() {
+    //            print("wires = \(wires)")
+                var lights = Set<Int>()
+                for lightIndex in wires.dropFirst().dropLast().split(separator: ",") {
+    //                print("lightIndex = \(lightIndex)")
+                    lights.insert(Int(lightIndex)!)
+                }
+                buttons.append(lights)
+            }
+
+            var joltageRequirements = Array<Int>()
+            for joltage in segments.last!.dropFirst().dropLast().split(separator: ",") {
+    //            print("joltage = \(joltage)")
+                joltageRequirements.append(Int(joltage)!)
+            }
+
+            machines.append(Machine(lights: lightDiagram, buttons: buttons, joltage: joltageRequirements))
         }
 
-        var joltageRequirements = Array<Int>()
-        for joltage in segments.last!.dropFirst().dropLast().split(separator: ",") {
-//            print("joltage = \(joltage)")
-            joltageRequirements.append(Int(joltage)!)
-        }
-
-        machines.append(Machine(lights: lightDiagram, buttons: buttons, joltage: joltageRequirements))
+        return machines
     }
-
-    return machines
 }
 
 fileprivate let sampleInput = """

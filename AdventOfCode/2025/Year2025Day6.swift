@@ -1,5 +1,5 @@
 //
-//  Day6.swift
+//  Year2025Day6.swift
 //  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-06.
@@ -7,34 +7,38 @@
 
 import Foundation
 
-func year26Day6Part1() {
-    var answer = 0
-    let (numberColumns, operations) = convert()
-    for (operationIndex, numbers) in numberColumns.enumerated() {
-        let operation = operations[operationIndex]
-        var columnAnswer = operation.start()
+extension Year2025 {
+    static func year26Day6Part1() {
+        var answer = 0
+        let (numberColumns, operations) = convert()
+        for (operationIndex, numbers) in numberColumns.enumerated() {
+            let operation = operations[operationIndex]
+            var columnAnswer = operation.start()
 
-        for number in numbers {
-            columnAnswer = operation.combine(columnAnswer, with: number)
+            for number in numbers {
+                columnAnswer = operation.combine(columnAnswer, with: number)
+            }
+            answer += columnAnswer
+            print("column answer = \(columnAnswer)")
         }
-        answer += columnAnswer
-        print("column answer = \(columnAnswer)")
-    }
 
-    print("Year 2026, Day 6, Part 1: \(answer)")
+        print("Year 2026, Day 6, Part 1: \(answer)")
+    }
 }
 
-func year26Day6Part2() {
-    var answer = 0
-    let problems = convertPart2()
+extension Year2025 {
+    static func year26Day6Part2() {
+        var answer = 0
+        let problems = convertPart2()
 
-    for problem in problems {
-        var problemAnswer = problem.answer()
-        answer += problemAnswer
-        print("problem answer = \(problemAnswer)")
+        for problem in problems {
+            var problemAnswer = problem.answer()
+            answer += problemAnswer
+            print("problem answer = \(problemAnswer)")
+        }
+
+        print("Year 2026, Day 6, Part 2: \(answer)")
     }
-
-    print("Year 2026, Day 6, Part 2: \(answer)")
 }
 
 struct Problem {
@@ -80,83 +84,87 @@ enum Operation: Character {
     }
 }
 
-fileprivate func convert() -> (numbers: Array<Array<Int>>, operations: Array<Operation>) {
-    var numbers: Array<Array<Int>> = []
-    var operations: Array<Operation> = []
-    let lines = puzzleInput.split(separator: "\n")
-    for line in lines {
-        let splitLine = line.split(separator: " ")
-        if numbers.isEmpty {
-            numbers = Array<Array<Int>>(repeating: [], count: splitLine.count)
-        }
-
-        for (column, number) in splitLine.enumerated() {
-            if number == "*" || number == "+" {
-                operations.append(Operation(rawValue: number.first!)!)
-                continue
+extension Year2025 {
+    fileprivate static func convert() -> (numbers: Array<Array<Int>>, operations: Array<Operation>) {
+        var numbers: Array<Array<Int>> = []
+        var operations: Array<Operation> = []
+        let lines = puzzleInput.split(separator: "\n")
+        for line in lines {
+            let splitLine = line.split(separator: " ")
+            if numbers.isEmpty {
+                numbers = Array<Array<Int>>(repeating: [], count: splitLine.count)
             }
 
-            numbers[column].append(Int(number)!)
-        }
-    }
+            for (column, number) in splitLine.enumerated() {
+                if number == "*" || number == "+" {
+                    operations.append(Operation(rawValue: number.first!)!)
+                    continue
+                }
 
-    return (numbers, operations)
+                numbers[column].append(Int(number)!)
+            }
+        }
+
+        return (numbers, operations)
+    }
 }
 
-fileprivate func convertPart2() -> Array<Problem> {
-    // Read each line of the input
-    let lines = puzzleInput.split(separator: "\n")
-    var numberStrings = Array<String>(repeating: "", count: lines.first!.count)
-    var problems: Array<Problem> = []
+extension Year2025 {
+    fileprivate static func convertPart2() -> Array<Problem> {
+        // Read each line of the input
+        let lines = puzzleInput.split(separator: "\n")
+        var numberStrings = Array<String>(repeating: "", count: lines.first!.count)
+        var problems: Array<Problem> = []
 
-    for line in lines.dropLast() {
-        for character in line.enumerated() {
-            if character.element.isWholeNumber {
-                numberStrings[character.offset].append(character.element)
+        for line in lines.dropLast() {
+            for character in line.enumerated() {
+                if character.element.isWholeNumber {
+                    numberStrings[character.offset].append(character.element)
+                }
             }
         }
-    }
 
-    // Check if this is the operation line
-    let line = lines.last!
-    var operationIndex = line.startIndex
-    while operationIndex < line.endIndex {
-        // Create an operation from operationIndex, as it should always be pointing to the next operation
-        let operation = Operation(rawValue: line[operationIndex])!
+        // Check if this is the operation line
+        let line = lines.last!
+        var operationIndex = line.startIndex
+        while operationIndex < line.endIndex {
+            // Create an operation from operationIndex, as it should always be pointing to the next operation
+            let operation = Operation(rawValue: line[operationIndex])!
 
-        // Move the index over 1 and find the next operation character
-        operationIndex = line.index(after: operationIndex)
-        let nextIndex = line[operationIndex...].firstIndex(where: { !$0.isWhitespace })
+            // Move the index over 1 and find the next operation character
+            operationIndex = line.index(after: operationIndex)
+            let nextIndex = line[operationIndex...].firstIndex(where: { !$0.isWhitespace })
 
-        // Find the column width to the next operation character
-        let columnWidth: Int
-        if let nextIndex {
-            columnWidth = line.distance(from: operationIndex, to: nextIndex)
-            operationIndex = nextIndex
-        } else {
-            columnWidth = line.distance(from: operationIndex, to: line.endIndex) + 1
-            operationIndex = line.endIndex
+            // Find the column width to the next operation character
+            let columnWidth: Int
+            if let nextIndex {
+                columnWidth = line.distance(from: operationIndex, to: nextIndex)
+                operationIndex = nextIndex
+            } else {
+                columnWidth = line.distance(from: operationIndex, to: line.endIndex) + 1
+                operationIndex = line.endIndex
+            }
+            print("column width = \(columnWidth)")
+
+            // Create the next problem
+            let problem = Problem(operation, columnWidth: columnWidth)
+            problems.append(problem)
         }
-        print("column width = \(columnWidth)")
 
-        // Create the next problem
-        let problem = Problem(operation, columnWidth: columnWidth)
-        problems.append(problem)
-    }
-
-    print("string count = \(numberStrings.count)")
-    var xIndex = 0
-    for problemIndex in 0..<problems.count {
-        for _ in 0..<problems[problemIndex].columnWidth {
-            let number = Int(numberStrings[xIndex])!
-            problems[problemIndex].numbers.append(number)
-            print("number = \(number), xIndex = \(xIndex)")
+        print("string count = \(numberStrings.count)")
+        var xIndex = 0
+        for problemIndex in 0..<problems.count {
+            for _ in 0..<problems[problemIndex].columnWidth {
+                let number = Int(numberStrings[xIndex])!
+                problems[problemIndex].numbers.append(number)
+                print("number = \(number), xIndex = \(xIndex)")
+                xIndex += 1
+            }
             xIndex += 1
         }
-        xIndex += 1
-    }
 
-    return problems
+        return problems
+    }
 }
 
 fileprivate let sampleInput = """

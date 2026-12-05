@@ -1,6 +1,6 @@
 //
 //  main.swift
-//  AdventOfCode2025
+//  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-02.
 //

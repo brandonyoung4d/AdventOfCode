@@ -1,5 +1,5 @@
 //
-//  Day5.swift
+//  Year2025Day5.swift
 //  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-05.
@@ -7,81 +7,87 @@
 
 import Foundation
 
-func day5Part1() -> Int {
-    var answer: Int = 0
-    var answers: [Int] = []
-    let (freshRanges, availableIds) = convert(input)
+extension Year2025 {
+    static func day5Part1() -> Int {
+        var answer: Int = 0
+        var answers: [Int] = []
+        let (freshRanges, availableIds) = convert(input)
 
-    for availableId in availableIds {
-        for freshRange in freshRanges {
-            if freshRange.contains(availableId) {
-                answer += 1
-                answers.append(availableId)
-                break
+        for availableId in availableIds {
+            for freshRange in freshRanges {
+                if freshRange.contains(availableId) {
+                    answer += 1
+                    answers.append(availableId)
+                    break
+                }
             }
         }
-    }
 
-    return answer
+        return answer
+    }
 }
 
-func day5Part2() -> Int {
-    var (freshRanges, _) = convert(input)
-    freshRanges.sort {
-        if $0.lowerBound < $1.lowerBound {
-            return true
-        } else if $0.lowerBound == $1.lowerBound {
-            return $0.upperBound < $1.upperBound
-        } else {
-            return false
+extension Year2025 {
+    static func day5Part2() -> Int {
+        var (freshRanges, _) = convert(input)
+        freshRanges.sort {
+            if $0.lowerBound < $1.lowerBound {
+                return true
+            } else if $0.lowerBound == $1.lowerBound {
+                return $0.upperBound < $1.upperBound
+            } else {
+                return false
+            }
         }
-    }
-    print("freshRanges = \(freshRanges)")
+        print("freshRanges = \(freshRanges)")
 
-    var combinedRanges: [ClosedRange<Int>] = [freshRanges.first!]
-    for freshRange in freshRanges.dropFirst() {
-        print("Comparing \(combinedRanges.last!) with \(freshRange)")
-        if combinedRanges.last!.overlaps(freshRange) {
-            let x = combinedRanges.removeLast()
-            let y = freshRange
-            let newRange = (min(x.lowerBound, y.lowerBound)...max(x.upperBound, y.upperBound))
-            combinedRanges.append(newRange)
-            print("Appending overlapping \(newRange)")
-        } else {
-            combinedRanges.append(freshRange)
-            print("Appending non-overlapping \(freshRange)")
+        var combinedRanges: [ClosedRange<Int>] = [freshRanges.first!]
+        for freshRange in freshRanges.dropFirst() {
+            print("Comparing \(combinedRanges.last!) with \(freshRange)")
+            if combinedRanges.last!.overlaps(freshRange) {
+                let x = combinedRanges.removeLast()
+                let y = freshRange
+                let newRange = (min(x.lowerBound, y.lowerBound)...max(x.upperBound, y.upperBound))
+                combinedRanges.append(newRange)
+                print("Appending overlapping \(newRange)")
+            } else {
+                combinedRanges.append(freshRange)
+                print("Appending non-overlapping \(freshRange)")
+            }
         }
-    }
-    print("combinedRanges = \(combinedRanges)")
+        print("combinedRanges = \(combinedRanges)")
 
-    var answer = 0
-    for i in combinedRanges {
-        answer += i.count
-    }
+        var answer = 0
+        for i in combinedRanges {
+            answer += i.count
+        }
 
-    return answer
+        return answer
+    }
 }
 
-fileprivate func convert(_ input: String) -> (freshRanges: Array<ClosedRange<Int>>, availableIds: [Int]) {
-    var fresh: Array<ClosedRange<Int>> = []
-    var ids: [Int] = []
+extension Year2025 {
+    fileprivate static func convert(_ input: String) -> (freshRanges: Array<ClosedRange<Int>>, availableIds: [Int]) {
+        var fresh: Array<ClosedRange<Int>> = []
+        var ids: [Int] = []
 
-    let lines = input.split(separator: "\n", omittingEmptySubsequences: false)
-    let divideIndex = lines.firstIndex(of: "")!
+        let lines = input.split(separator: "\n", omittingEmptySubsequences: false)
+        let divideIndex = lines.firstIndex(of: "")!
 
-    for line in lines[..<divideIndex] {
-        let lineSplit = line.split(separator: "-")
-        guard lineSplit.count == 2 else { fatalError("Fresh range has invalid syntax.") }
-        guard let lowerBound = Int(lineSplit.first!) else { fatalError("Fresh range has invalid lower bound syntax.") }
-        guard let upperBound = Int(lineSplit.last!) else { fatalError("Fresh range has invalid upper bound syntax.") }
-        fresh.append(lowerBound...upperBound)
+        for line in lines[..<divideIndex] {
+            let lineSplit = line.split(separator: "-")
+            guard lineSplit.count == 2 else { fatalError("Fresh range has invalid syntax.") }
+            guard let lowerBound = Int(lineSplit.first!) else { fatalError("Fresh range has invalid lower bound syntax.") }
+            guard let upperBound = Int(lineSplit.last!) else { fatalError("Fresh range has invalid upper bound syntax.") }
+            fresh.append(lowerBound...upperBound)
+        }
+
+        for line in lines[(divideIndex + 1)...] {
+            ids.append(Int(line)!)
+        }
+
+        return (fresh, ids)
     }
-
-    for line in lines[(divideIndex + 1)...] {
-        ids.append(Int(line)!)
-    }
-
-    return (fresh, ids)
 }
 
 fileprivate let sampleInput = """

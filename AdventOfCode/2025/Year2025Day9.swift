@@ -1,5 +1,5 @@
 //
-//  Day9.swift
+//  Year2025Day9.swift
 //  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-09.
@@ -7,16 +7,20 @@
 
 import Foundation
 
-func year2026Day9Part1() {
-    let points = getInput()
-    let distances = calculateDistances(given: points)
+extension Year2025 {
+    static func year2026Day9Part1() {
+        let points = getInput()
+        let distances = calculateDistances(given: points)
 
-    let answer = distances.first!.area
-    print("Y26 D9 P1: \(answer)")
+        let answer = distances.first!.area
+        print("Y26 D9 P1: \(answer)")
+    }
 }
 
-func year2026Day9Part2() {
+extension Year2025 {
+    static func year2026Day9Part2() {
 
+    }
 }
 
 fileprivate struct Point {
@@ -30,33 +34,37 @@ fileprivate struct Distance {
     var area: Int
 }
 
-fileprivate func calculateDistances(given points: Array<Point>) -> Array<Distance> {
-    var distances = Array<Distance>()
-    for startPointIndex in 0 ..< points.count - 1 {
-        for endPointIndex in startPointIndex + 1 ..< points.count {
-            let startPoint = points[startPointIndex]
-            let endPoint = points[endPointIndex]
-            let area = (max(startPoint.x, endPoint.x) - min(startPoint.x, endPoint.x) + 1) * (max(startPoint.y, endPoint.y) - min(startPoint.y, endPoint.y) + 1)
-            let distance = Distance(startPointIndex: startPointIndex, endPointIndex: endPointIndex, area: area)
-            print("distance = \(startPoint), \(endPoint), \(area)")
-            distances.append(distance)
+extension Year2025 {
+    fileprivate static func calculateDistances(given points: Array<Point>) -> Array<Distance> {
+        var distances = Array<Distance>()
+        for startPointIndex in 0 ..< points.count - 1 {
+            for endPointIndex in startPointIndex + 1 ..< points.count {
+                let startPoint = points[startPointIndex]
+                let endPoint = points[endPointIndex]
+                let area = (max(startPoint.x, endPoint.x) - min(startPoint.x, endPoint.x) + 1) * (max(startPoint.y, endPoint.y) - min(startPoint.y, endPoint.y) + 1)
+                let distance = Distance(startPointIndex: startPointIndex, endPointIndex: endPointIndex, area: area)
+                print("distance = \(startPoint), \(endPoint), \(area)")
+                distances.append(distance)
+            }
         }
-    }
-    return distances.sorted {
-        $0.area > $1.area
+        return distances.sorted {
+            $0.area > $1.area
+        }
     }
 }
 
-fileprivate func getInput() -> Array<Point> {
-    var points = Array<Point>()
-    let lines = puzzleInput.split(separator: "\n")
-    for line in lines {
-        let coordinates = line.split(separator: ",")
-        guard coordinates.count == 2 else { fatalError("Coordinate input is invalid.") }
-        let point = Point(x: Int(coordinates[0])!, y: Int(coordinates[1])!)
-        points.append(point)
+extension Year2025 {
+    fileprivate static func getInput() -> Array<Point> {
+        var points = Array<Point>()
+        let lines = puzzleInput.split(separator: "\n")
+        for line in lines {
+            let coordinates = line.split(separator: ",")
+            guard coordinates.count == 2 else { fatalError("Coordinate input is invalid.") }
+            let point = Point(x: Int(coordinates[0])!, y: Int(coordinates[1])!)
+            points.append(point)
+        }
+        return points
     }
-    return points
 }
 
 fileprivate let sampleInput = """

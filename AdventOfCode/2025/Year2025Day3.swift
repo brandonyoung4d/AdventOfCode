@@ -1,6 +1,6 @@
 //
-//  Day3.swift
-//  AdventOfCode2025
+//  Year2025Day3.swift
+//  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-02.
 //
@@ -11,95 +11,105 @@ enum Day3Error: Error {
     case NoBatteryInBank
 }
 
-func day3() -> Int {
-    var answer = 0
-    var batteries = Array<Int>()
-    let banks = convert(day3Input)
-    for bank in banks {
-        print("Checking bank = \(bank)")
-        var battery1 = bank[0]
-        var battery2 = bank[1]
-        var batteryIndex = 1
-        while batteryIndex < bank.count {
-            let battery = bank[batteryIndex]
-            if batteryIndex != bank.count - 1 && battery > battery1 {
-                let nextBattery = bank[batteryIndex + 1]
-                battery1 = battery
-                battery2 = nextBattery
-                print("New battery 1. B1 = \(battery1) B2 = \(battery2)")
-            } else if battery > battery2 {
-                battery2 = battery
-                print("New battery 2. B1 = \(battery1) B2 = \(battery2)")
+extension Year2025 {
+    static func day3() -> Int {
+        var answer = 0
+        var batteries = Array<Int>()
+        let banks = convert(day3Input)
+        for bank in banks {
+            print("Checking bank = \(bank)")
+            var battery1 = bank[0]
+            var battery2 = bank[1]
+            var batteryIndex = 1
+            while batteryIndex < bank.count {
+                let battery = bank[batteryIndex]
+                if batteryIndex != bank.count - 1 && battery > battery1 {
+                    let nextBattery = bank[batteryIndex + 1]
+                    battery1 = battery
+                    battery2 = nextBattery
+                    print("New battery 1. B1 = \(battery1) B2 = \(battery2)")
+                } else if battery > battery2 {
+                    battery2 = battery
+                    print("New battery 2. B1 = \(battery1) B2 = \(battery2)")
+                }
+                batteryIndex += 1
             }
-            batteryIndex += 1
-        }
-        let battery = battery1 * 10 + battery2
-        answer += battery
-        batteries.append(battery)
-    }
-
-    return answer
-}
-
-func day3part2() -> Int {
-    var answer = 0
-    var answers = Array<Int>()
-    let banks = convert(day3Input)
-
-    for bank in banks {
-        print("Checking bank = \(bank)")
-
-        // Battery range starts with the last 11 elements dropped. This lets us check for the largest joltage only in the first possible batteries that could be the first joltage.
-        var batteryRange = 0...(bank.count - 12)
-        var combinedJoltage = 0
-
-        for batteryNumber in (1...12).reversed() {
-            let (joltage, index) = findLargestJoltage(forBank: bank[batteryRange])
-            let tensPlace = findTensPlace(batteryNumber)
-            let joltageAnswer = joltage * tensPlace
-            combinedJoltage += joltageAnswer
-
-            print("Battery range = \(batteryRange), joltage = (\(joltage), \(joltageAnswer)), index = \(index), place = \(batteryNumber)")
-
-            batteryRange = (index + 1)...(batteryRange.upperBound + 1)
+            let battery = battery1 * 10 + battery2
+            answer += battery
+            batteries.append(battery)
         }
 
-        answer += combinedJoltage
-        answers.append(combinedJoltage)
-        print("Bank answer = \(combinedJoltage)")
+        return answer
     }
-
-    return answer
 }
 
-func findTensPlace(_ place: Int) -> Int {
-    guard place > 1 else { return 1 }
-    var tensPlace = 1
-    for _ in 1..<(place) {
-        tensPlace *= 10
-    }
-    return tensPlace
-}
+extension Year2025 {
+    static func day3part2() -> Int {
+        var answer = 0
+        var answers = Array<Int>()
+        let banks = convert(day3Input)
 
-func findLargestJoltage(forBank bank: ArraySlice<Int>) -> (joltage: Int, joltageIndex: Int) {
-    var largestJoltageIndex = bank.startIndex
-    var largestJoltage = bank[largestJoltageIndex]
-    let truncatedBank = bank.dropFirst()
+        for bank in banks {
+            print("Checking bank = \(bank)")
 
-    for batteryIndex in (largestJoltageIndex + 1)..<bank.endIndex {
-        let joltage = bank[batteryIndex]
-        if joltage > largestJoltage {
-            largestJoltage = joltage
-            largestJoltageIndex = batteryIndex
+            // Battery range starts with the last 11 elements dropped. This lets us check for the largest joltage only in the first possible batteries that could be the first joltage.
+            var batteryRange = 0...(bank.count - 12)
+            var combinedJoltage = 0
+
+            for batteryNumber in (1...12).reversed() {
+                let (joltage, index) = findLargestJoltage(forBank: bank[batteryRange])
+                let tensPlace = findTensPlace(batteryNumber)
+                let joltageAnswer = joltage * tensPlace
+                combinedJoltage += joltageAnswer
+
+                print("Battery range = \(batteryRange), joltage = (\(joltage), \(joltageAnswer)), index = \(index), place = \(batteryNumber)")
+
+                batteryRange = (index + 1)...(batteryRange.upperBound + 1)
+            }
+
+            answer += combinedJoltage
+            answers.append(combinedJoltage)
+            print("Bank answer = \(combinedJoltage)")
         }
-    }
 
-    return (largestJoltage, largestJoltageIndex)
+        return answer
+    }
 }
 
-fileprivate func convert(_ string: String) -> Array<Array<Int>> {
-    let banks = string.split(separator: "\n").map { $0.split(separator: "").map { Int($0) ?? 0 } }
-    return banks
+extension Year2025 {
+    static func findTensPlace(_ place: Int) -> Int {
+        guard place > 1 else { return 1 }
+        var tensPlace = 1
+        for _ in 1..<(place) {
+            tensPlace *= 10
+        }
+        return tensPlace
+    }
+}
+
+extension Year2025 {
+    static func findLargestJoltage(forBank bank: ArraySlice<Int>) -> (joltage: Int, joltageIndex: Int) {
+        var largestJoltageIndex = bank.startIndex
+        var largestJoltage = bank[largestJoltageIndex]
+        let truncatedBank = bank.dropFirst()
+
+        for batteryIndex in (largestJoltageIndex + 1)..<bank.endIndex {
+            let joltage = bank[batteryIndex]
+            if joltage > largestJoltage {
+                largestJoltage = joltage
+                largestJoltageIndex = batteryIndex
+            }
+        }
+
+        return (largestJoltage, largestJoltageIndex)
+    }
+}
+
+extension Year2025 {
+    fileprivate static func convert(_ string: String) -> Array<Array<Int>> {
+        let banks = string.split(separator: "\n").map { $0.split(separator: "").map { Int($0) ?? 0 } }
+        return banks
+    }
 }
 
 let day3Sample = """

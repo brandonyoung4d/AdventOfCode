@@ -1,5 +1,5 @@
 //
-//  Day8.swift
+//  Year2025Day8.swift
 //  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-08.
@@ -7,35 +7,39 @@
 
 import Foundation
 
-func year2026Day8Part1() {
-    let points = convert()
-    let distances = calculateDistances(given: points)
-    let circuits = Circuits(given: points)
+extension Year2025 {
+    static func year2026Day8Part1() {
+        let points = convert()
+        let distances = calculateDistances(given: points)
+        let circuits = Circuits(given: points)
 
-    for distance in distances.prefix(1000) {
-        circuits.combineJunctionBox(distance.startPointIndex, and: distance.endPointIndex)
+        for distance in distances.prefix(1000) {
+            circuits.combineJunctionBox(distance.startPointIndex, and: distance.endPointIndex)
+        }
+
+        let answer = circuits.calculateAnswer()
+        print("Y26 D8 P1: \(answer)")
     }
-
-    let answer = circuits.calculateAnswer()
-    print("Y26 D8 P1: \(answer)")
 }
 
-func year2026Day8Part2() {
-    let points = convert()
-    let distances = calculateDistances(given: points)
-    let circuits = Circuits(given: points)
+extension Year2025 {
+    static func year2026Day8Part2() {
+        let points = convert()
+        let distances = calculateDistances(given: points)
+        let circuits = Circuits(given: points)
 
-    var answer = 0
-    for distance in distances {
-        circuits.combineJunctionBox(distance.startPointIndex, and: distance.endPointIndex)
+        var answer = 0
+        for distance in distances {
+            circuits.combineJunctionBox(distance.startPointIndex, and: distance.endPointIndex)
 
-        if circuits.circuits.count == 1 {
-            answer = points[distance.startPointIndex].x * points[distance.endPointIndex].x
-            break
+            if circuits.circuits.count == 1 {
+                answer = points[distance.startPointIndex].x * points[distance.endPointIndex].x
+                break
+            }
         }
-    }
 
-    print("Y26 D8 P2: \(answer)")
+        print("Y26 D8 P2: \(answer)")
+    }
 }
 
 fileprivate struct Point {
@@ -91,41 +95,47 @@ fileprivate class Circuits {
     }
 }
 
-fileprivate func calculateDistances(given points: Array<Point>) -> Array<Distance> {
-    var distances = Array<Distance>()
-    for startPointIndex in 0 ..< points.count - 1 {
-        for endPointIndex in startPointIndex + 1 ..< points.count {
-            let startPoint = points[startPointIndex]
-            let endPoint = points[endPointIndex]
-            let straightLineDistance = distance(between: startPoint, and: endPoint)
-            let distance = Distance(startPointIndex: startPointIndex, endPointIndex: endPointIndex, distance: straightLineDistance)
-            distances.append(distance)
+extension Year2025 {
+    fileprivate static func calculateDistances(given points: Array<Point>) -> Array<Distance> {
+        var distances = Array<Distance>()
+        for startPointIndex in 0 ..< points.count - 1 {
+            for endPointIndex in startPointIndex + 1 ..< points.count {
+                let startPoint = points[startPointIndex]
+                let endPoint = points[endPointIndex]
+                let straightLineDistance = distance(between: startPoint, and: endPoint)
+                let distance = Distance(startPointIndex: startPointIndex, endPointIndex: endPointIndex, distance: straightLineDistance)
+                distances.append(distance)
+            }
+        }
+        return distances.sorted {
+            $0.distance < $1.distance
         }
     }
-    return distances.sorted {
-        $0.distance < $1.distance
+}
+
+extension Year2025 {
+    fileprivate static func distance(between startPoint: Point, and endPoint: Point) -> Double {
+        let xDistance = pow(Double(startPoint.x - endPoint.x), 2)
+        let yDistance = pow(Double(startPoint.y - endPoint.y), 2)
+        let zDistance = pow(Double(startPoint.z - endPoint.z), 2)
+        let straightLineDistance = sqrt(xDistance + yDistance + zDistance)
+        guard straightLineDistance > 0 else { fatalError("Failed to calculate distance.") }
+        return straightLineDistance
     }
 }
 
-fileprivate func distance(between startPoint: Point, and endPoint: Point) -> Double {
-    let xDistance = pow(Double(startPoint.x - endPoint.x), 2)
-    let yDistance = pow(Double(startPoint.y - endPoint.y), 2)
-    let zDistance = pow(Double(startPoint.z - endPoint.z), 2)
-    let straightLineDistance = sqrt(xDistance + yDistance + zDistance)
-    guard straightLineDistance > 0 else { fatalError("Failed to calculate distance.") }
-    return straightLineDistance
-}
-
-fileprivate func convert() -> Array<Point> {
-    var points = Array<Point>()
-    let lines = puzzleInput.split(separator: "\n")
-    for line in lines {
-        let coordinates = line.split(separator: ",")
-        guard coordinates.count == 3 else { fatalError("Coordinate input is invalid.") }
-        let point = Point(x: Int(coordinates[0])!, y: Int(coordinates[1])!, z: Int(coordinates[2])!)
-        points.append(point)
+extension Year2025 {
+    fileprivate static func convert() -> Array<Point> {
+        var points = Array<Point>()
+        let lines = puzzleInput.split(separator: "\n")
+        for line in lines {
+            let coordinates = line.split(separator: ",")
+            guard coordinates.count == 3 else { fatalError("Coordinate input is invalid.") }
+            let point = Point(x: Int(coordinates[0])!, y: Int(coordinates[1])!, z: Int(coordinates[2])!)
+            points.append(point)
+        }
+        return points
     }
-    return points
 }
 
 fileprivate let sampleInput = """

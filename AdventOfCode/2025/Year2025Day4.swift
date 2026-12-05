@@ -1,52 +1,17 @@
 //
-//  Day4.swift
-//  AdventOfCode2025
+//  Year2025Day4.swift
+//  AdventOfCode
 //
 //  Created by Brandon Young on 2025-12-03.
 //
 
 import Foundation
 
-func day4Part1() -> Int {
-    var answer = 0
-    let grid = convert(day4Input)
-    let checks = [(-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0)]
-
-    for x in 0..<grid.width {
-        for y in 0..<grid.height {
-            guard grid.get(x, y) == .Filled else { continue }
-
-            var surroundingRolls = 0
-
-            for check in checks {
-                guard grid.isValid(x + check.0, y + check.1) else { continue }
-
-                if grid.get(x + check.0, y + check.1) != .Empty {
-                    surroundingRolls += 1
-                }
-            }
-
-            if surroundingRolls < 4 {
-                answer += 1
-                grid.set(x, y, .Remove)
-            }
-        }
-    }
-
-//    grid.print()
-
-    return answer
-}
-
-func day4Part2() -> Int {
-    var answer = 0
-    let grid = convert(day4Input)
-    let checks = [(-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0)]
-    var goAgain = true
-
-    while goAgain {
-        goAgain = false
-        var rollsRemoved = 0
+extension Year2025 {
+    static func day4Part1() -> Int {
+        var answer = 0
+        let grid = convert(day4Input)
+        let checks = [(-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0)]
 
         for x in 0..<grid.width {
             for y in 0..<grid.height {
@@ -63,20 +28,59 @@ func day4Part2() -> Int {
                 }
 
                 if surroundingRolls < 4 {
-                    rollsRemoved += 1
+                    answer += 1
                     grid.set(x, y, .Remove)
-                    goAgain = true
                 }
             }
         }
-        answer += rollsRemoved
-//        print("Removing \(rollsRemoved) rolls")
-//        grid.print()
-//        print("")
-        grid.clean()
-    }
 
-    return answer
+    //    grid.print()
+
+        return answer
+    }
+}
+
+extension Year2025 {
+    static func day4Part2() -> Int {
+        var answer = 0
+        let grid = convert(day4Input)
+        let checks = [(-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1), (-1, 0)]
+        var goAgain = true
+
+        while goAgain {
+            goAgain = false
+            var rollsRemoved = 0
+
+            for x in 0..<grid.width {
+                for y in 0..<grid.height {
+                    guard grid.get(x, y) == .Filled else { continue }
+
+                    var surroundingRolls = 0
+
+                    for check in checks {
+                        guard grid.isValid(x + check.0, y + check.1) else { continue }
+
+                        if grid.get(x + check.0, y + check.1) != .Empty {
+                            surroundingRolls += 1
+                        }
+                    }
+
+                    if surroundingRolls < 4 {
+                        rollsRemoved += 1
+                        grid.set(x, y, .Remove)
+                        goAgain = true
+                    }
+                }
+            }
+            answer += rollsRemoved
+    //        print("Removing \(rollsRemoved) rolls")
+    //        grid.print()
+    //        print("")
+            grid.clean()
+        }
+
+        return answer
+    }
 }
 
 enum Paper: Character {
@@ -131,27 +135,29 @@ class Grid {
     }
 }
 
-fileprivate func convert(_ string: String) -> Grid {
-    let rows = string.split(separator: "\n")
-    let width = rows.first!.count
-    let height = rows.count
-    var output = Grid(width: width, height: height, defaultValue: Paper.Empty)
+extension Year2025 {
+    fileprivate static func convert(_ string: String) -> Grid {
+        let rows = string.split(separator: "\n")
+        let width = rows.first!.count
+        let height = rows.count
+        var output = Grid(width: width, height: height, defaultValue: Paper.Empty)
 
-    for (y, row) in rows.enumerated() {
-        let adjustedY = height - y - 1
-        for (x, char) in row.enumerated() {
-            switch char {
-            case ".":
-                output.set(x, adjustedY, .Empty)
-            case "@":
-                output.set(x, adjustedY, .Filled)
-            default:
-                fatalError("Unhandled character: \(char)")
+        for (y, row) in rows.enumerated() {
+            let adjustedY = height - y - 1
+            for (x, char) in row.enumerated() {
+                switch char {
+                case ".":
+                    output.set(x, adjustedY, .Empty)
+                case "@":
+                    output.set(x, adjustedY, .Filled)
+                default:
+                    fatalError("Unhandled character: \(char)")
+                }
             }
         }
-    }
 
-    return output
+        return output
+    }
 }
 
 let day4Sample = """
