@@ -93,7 +93,7 @@ fileprivate func convert(_ string: String) -> Grid<Land> {
     let rows = string.split(separator: "\n")
     let width = rows.first!.count
     let height = rows.count
-    var output = Grid(width: width, height: height, defaultValue: Land.Empty)
+    let output = Grid(width: width, height: height, defaultValue: Land.Empty)
 
     for (y, row) in rows.enumerated() {
         let adjustedY = height - y - 1

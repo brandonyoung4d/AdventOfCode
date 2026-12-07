@@ -91,7 +91,7 @@ extension Year2025 {
     static func findLargestJoltage(forBank bank: ArraySlice<Int>) -> (joltage: Int, joltageIndex: Int) {
         var largestJoltageIndex = bank.startIndex
         var largestJoltage = bank[largestJoltageIndex]
-        let truncatedBank = bank.dropFirst()
+        _ = bank.dropFirst()
 
         for batteryIndex in (largestJoltageIndex + 1)..<bank.endIndex {
             let joltage = bank[batteryIndex]

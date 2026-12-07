@@ -140,7 +140,7 @@ extension Year2025 {
         let rows = string.split(separator: "\n")
         let width = rows.first!.count
         let height = rows.count
-        var output = Grid(width: width, height: height, defaultValue: Paper.Empty)
+        let output = Grid(width: width, height: height, defaultValue: Paper.Empty)
 
         for (y, row) in rows.enumerated() {
             let adjustedY = height - y - 1
