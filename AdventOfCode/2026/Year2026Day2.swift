@@ -41,7 +41,6 @@ extension Year2026 {
                     currentWaypoint = waypoints.startIndex
                 }
             } while nextWaypoint != waypoints[currentWaypoint]
-//            print("waypoint: \(nextWaypoint), distance: \(totalDistance)")
         }
 
         return totalDistance

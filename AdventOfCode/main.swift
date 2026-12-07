@@ -9,4 +9,4 @@ import Foundation
 
 print("Hello, Advent of Code 2026!")
 
-Year2026.day2Part2()
+Year2026.day3Part1()

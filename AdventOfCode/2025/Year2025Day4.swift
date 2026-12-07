@@ -89,7 +89,7 @@ enum Paper: Character {
     case Remove = "x"
 }
 
-class Grid {
+fileprivate class Grid {
     var grid: Array<Array<Paper>>
     let width: Int
     let height: Int
